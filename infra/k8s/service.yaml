@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: eloquent-govind-e4db41f30b-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: eloquent-govind-e4db41f30b
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

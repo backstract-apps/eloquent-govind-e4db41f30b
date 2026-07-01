@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: eloquent-govind-e4db41f30b-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-northeast-1-backstractelb-916fe9-coll-3d6095d3d7024c54bdb7193b3ed48b42/ # e.g. /infallible-naveen-... eloquent-govind-e4db41f30b/
+  scaleTargetRef:
+    name: eloquent-govind-e4db41f30b-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: eloquent-govind-e4db41f30b-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
